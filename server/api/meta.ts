@@ -1,6 +1,5 @@
 // ลบ import axios from 'axios'; ออกไปได้เลยครับ
 import * as cheerio from 'cheerio';
-import { defineEventHandler, getQuery, createError } from 'h3';
 import type { OgMeta } from '~/types/common';
 
 type MetaData = Record<string, string>;
@@ -17,9 +16,12 @@ export default defineEventHandler(async (event): Promise<OgMeta> => {
     }
 
     try {
-        // ใช้ $fetch แทน axios
-        // ข้อควรจำ: $fetch จะคืนค่าเป็น Data เลยโดยตรง ไม่ได้หุ้มมาใน object { data } แบบ axios
-        const html = await $fetch<string>(url);
+        // Nitro 3 ไม่มี $fetch global ฝั่ง server ใช้ fetch ปกติ
+        const res = await fetch(url);
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+        const html = await res.text();
 
         const $ = cheerio.load(html);
         const metaData: MetaData = {};

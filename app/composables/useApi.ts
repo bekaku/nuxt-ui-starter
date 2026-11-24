@@ -1,6 +1,7 @@
 import type { AppException, AppNavigationMenuItem, RefreshTokenResponse, ResponseMessage } from '~/types/common'
 import type { AppUser, LinkedAccount } from '~/types/models'
 import type { FetchResponse } from 'ofetch';
+import type { FetchOptions } from '#app';
 import { parse, parseSetCookie } from 'cookie-es';
 // let refreshPromise: Promise<RefreshTokenResponse> | null = null
 
@@ -150,8 +151,8 @@ export const useApi = () => {
 
   // A central function for handling both normal and raw requests.
   const executeFetch = async <T = any, R extends boolean = false>(
-    request: Parameters<typeof $fetch>[0],
-    options: Parameters<typeof $fetch>[1] | undefined,
+    request: string,
+    options: FetchOptions | undefined,
     isRaw: R
   ): Promise<R extends true ? FetchResponse<T> : T> => {
 
@@ -206,9 +207,9 @@ export const useApi = () => {
                   : []);
 
               if (cookies.length) {
-                event.node.res.setHeader('set-cookie', cookies);
-
                 for (const cookie of cookies) {
+                  // h3 v2 (Nitro 3): event.node is Node-only; event.res.headers works on every runtime
+                  event.res.headers.append('set-cookie', cookie);
                   const parsed = parseSetCookie(cookie);
                   if (parsed) {
 
@@ -264,16 +265,16 @@ export const useApi = () => {
 
   // Calling the normal pattern.
   const customApiFetch = async <T = any>(
-    request: Parameters<typeof $fetch>[0],
-    options?: Parameters<typeof $fetch>[1]
+    request: string,
+    options?: FetchOptions
   ) => {
     return executeFetch<T, false>(request, options, false);
   }
 
   // Using the raw format to extract the full response data.
   customApiFetch.raw = async <T = any>(
-    request: Parameters<typeof $fetch>[0],
-    options?: Parameters<typeof $fetch>[1]
+    request: string,
+    options?: FetchOptions
   ): Promise<FetchResponse<T>> => {
     return executeFetch<T, true>(request, options, true);
   }

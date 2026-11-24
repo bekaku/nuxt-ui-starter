@@ -13,10 +13,8 @@ export default defineNuxtPlugin(async () => {
     return
 
   const cookies = parse(requestHeaders.cookie)
-  const hasAuthCookie = Boolean(
-    (jwtKeyName && cookies[jwtKeyName as string])
-    || (refreshJwtKeyName && cookies[refreshJwtKeyName as string])
-  )
+  // backend names auth cookies with a per-user suffix: _session_<userId>, _slid_<userId>
+  const hasAuthCookie = Object.keys(cookies).some(k => k.startsWith(jwtKeyName as string) || k.startsWith(refreshJwtKeyName as string))
   if (!hasAuthCookie)
     return
 
