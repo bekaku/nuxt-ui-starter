@@ -7,7 +7,7 @@ import {
 import type { AppRole, AppUser, ImageDto, Permission } from "~/types/models";
 
 definePageMeta({
-  pageName: "model_user",
+  pageName: "model.appUser.table",
   requiresPermission: ["app_user_list"],
 });
 const UAvatar = resolveComponent("UAvatar");
@@ -61,7 +61,7 @@ const columns = ref<TableColumn<AppUser>[]>([
   },
   {
     accessorKey: "email",
-    header: t("model_user_email"),
+    header: t("model.appUser.email"),
     cell: ({ row }) => row.getValue("email"),
     meta: {
       options: {
@@ -75,7 +75,7 @@ const columns = ref<TableColumn<AppUser>[]>([
   },
   {
     accessorKey: "username",
-    header: t("model_user_username"),
+    header: t("model.appUser.username"),
     cell: ({ row }) => row.getValue("username"),
     meta: {
       options: {
@@ -128,10 +128,10 @@ const onCellTypeClick = (index: number) => {
 </script>
 
 <template>
-  <BaseDashboardPanel id="app-role-index" :title="$t('model_user')">
+  <BaseDashboardPanel id="app-role-index" :title="$t('model.appUser.table')">
     <BaseTable
       icon="lucide:user"
-      :title="$t('model_user')"
+      :title="$t('model.appUser.table')"
       :crud-name="crudName"
       :list="dataList"
       :show-checkbox="true"

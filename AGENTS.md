@@ -121,6 +121,9 @@ Evidence labels:
   globals in SSR paths.
 - Never silently swallow API errors, and never add manual toasts the wrapper
   already raises.
+- Every form uses the leave guard (`useLeaveGuard`): `useCrudForm` includes it
+  automatically (pass `leaveGuardSource` when form state lives outside `entity`),
+  and non-CRUD forms call `useLeaveGuard` directly.
 - RAG chat (`useAiChat.ts`) is a test harness: preserve partial output on
   disconnect, stable message identity, `abortController` guards, intentional
   scroll behavior; never fabricate citations — render only the `sources` event.

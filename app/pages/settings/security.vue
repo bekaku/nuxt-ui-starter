@@ -21,6 +21,11 @@ const password = reactive<Partial<PasswordSchema>>({
   logoutAllDevices: true,
 });
 
+const { markClean, allowLeave } = useLeaveGuard(() => password);
+onMounted(() => {
+  nextTick(markClean);
+});
+
 const validate = (state: Partial<PasswordSchema>): FormError[] => {
   const errors: FormError[] = [];
   if (
@@ -43,6 +48,8 @@ async function onSubmit(event: FormSubmitEvent<PasswordSchema>) {
     });
 
     if (response && response.status == 200) {
+      markClean();
+      allowLeave();
       toast.add({
         description: t("success.changePasswordOk"),
         icon: "i-lucide-check",

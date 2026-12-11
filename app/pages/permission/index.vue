@@ -7,7 +7,7 @@ import {
 import type { Permission } from "~/types/models";
 
 definePageMeta({
-  pageName: "model_permission",
+  pageName: "model.permission.table",
   requiresPermission: ["permission_list"],
   // breadcrumbs: ExampleHomeBreadcrumb,
   // tabs: TabTest,
@@ -56,7 +56,7 @@ const columns = ref<TableColumn<Permission>[]>([
   },
   {
     accessorKey: "code",
-    header: t("model_permission_name"),
+    header: t("model.permission.name"),
     cell: ({ row }) => row.getValue("code"),
     meta: {
       options: {
@@ -70,7 +70,7 @@ const columns = ref<TableColumn<Permission>[]>([
   },
   {
     accessorKey: "description",
-    header: t("model_permission_description"),
+    header: t("model.permission.description"),
     cell: ({ row }) => row.getValue("description"),
     meta: {
       options: {
@@ -145,10 +145,10 @@ const onCellTypeClick = (index: number) => {
 </script>
 
 <template>
-  <BaseDashboardPanel id="permission-index" :title="$t('model_permission')">
+  <BaseDashboardPanel id="permission-index" :title="$t('model.permission.table')">
     <BaseTable
       icon="lucide:shield-cog-corner"
-      :title="$t('model_permission')"
+      :title="$t('model.permission.table')"
       description="Permission management"
       :crud-name="crudName"
       :list="dataList"

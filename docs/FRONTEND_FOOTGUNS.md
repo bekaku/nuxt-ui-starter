@@ -35,3 +35,5 @@ Read this document when implementing or debugging behavior related to these know
 - `BaseMarkdownPreview` copies its `content` prop once on mount — async content arriving later renders blank unless the caller passes `:key="content"` to force a remount (`app/components/manual/ManualArticle.vue`).
 
 - Manual content is bundled at build time by `import.meta.glob` (`app/manual/index.ts`) — a registry entry without its `.th.md` file opens a 404; add the registry row and the Markdown file together.
+
+- `useLeaveGuard` (`beforeunload` + `onBeforeRouteLeave`): browsers ignore custom messages on `beforeunload` and show their own built-in prompt; always call `markClean()` after `nextTick` (after async data load and mount/watcher normalisations settle) so initial normalisation does not mark the form dirty.

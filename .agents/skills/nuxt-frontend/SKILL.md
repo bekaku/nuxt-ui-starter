@@ -214,6 +214,7 @@ usually needs no new component.
 - [ ] Protected pages declare `requiresPermission`; menu entries use the same codes.
 - [ ] No browser globals on the SSR path; no new `any` / `@ts-ignore`; IDs not coerced to `number`.
 - [ ] Loading, empty, and error states handled for any data the screen fetches.
+- [ ] Every non-CRUD form calls `useLeaveGuard` on its state (`markClean()` after initial load and after save; `allowLeave()` before programmatic post-save redirects).
 - [ ] If a user-visible screen changed, the matching manual topic is updated in `app/manual/` (see the manual recipe and its checklist).
 - [ ] The diff touches only files the task needs. Manual checks not performed are listed in the report.
 - [ ] For a numbered task, the task file was updated as described in `task-execution`.

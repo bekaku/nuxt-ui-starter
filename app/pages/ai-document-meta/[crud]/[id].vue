@@ -7,7 +7,7 @@ import type {
 } from "~/types/models";
 
 definePageMeta({
-  pageName: "model.ai_document_meta.table",
+  pageName: "model.aiDocumentMeta.table",
   requiresPermission: ["ai_document_meta_add"],
 });
 
@@ -44,6 +44,7 @@ const {
   onDelete,
   onBack,
   onEnableEditForm,
+  markClean,
 } = useCrudForm<AiDocumentMeta>(
   {
     crudName: "AiDocumentMeta",
@@ -74,6 +75,8 @@ const onSubmit = async () => {
   }
   loading.value = false;
   state.value.files = [];
+  await nextTick();
+  markClean();
 };
 const onUploadAndIngest = async (f: FileManager) => {
   if (!f || !f.file) {
@@ -110,7 +113,7 @@ const onUploadAndIngest = async (f: FileManager) => {
 <template>
   <BaseDashboardPanel
     id="ai-document-meta-crud"
-    :title="$t('model.ai_document_meta.table')"
+    :title="$t('model.aiDocumentMeta.table')"
   >
     <BaseForm
       :zod-schema="schema"
@@ -120,7 +123,7 @@ const onUploadAndIngest = async (f: FileManager) => {
       :loading="loading"
       :crud-name="crudName"
       icon="lucide:brain-circuit"
-      :title="$t('model.ai_document_meta.table')"
+      :title="$t('model.aiDocumentMeta.table')"
       orientation="horizontal"
       class="max-w-[1020px]"
       @on-back="onBack"
